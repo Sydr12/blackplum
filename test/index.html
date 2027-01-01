@@ -54,6 +54,7 @@ a { color: var(--red); }
 <main>
 <h1>검은 매화의 첫 테스터를 모십니다</h1>
 <p class="lead">몰락한 양반집 막내딸이 되어 조선의 고을을 누비는 게임입니다. 구글 계정만 있으면 안드로이드 휴대폰이나 윈도우 PC에서 바로 해 보실 수 있습니다.</p>
+<p class="small edition" hidden></p>
 
 <p class="note" id="kakao" hidden>카카오톡 안에서는 구글 로그인이 막힐 수 있습니다. <a id="outside" href="#">기본 브라우저로 열기</a></p>
 
@@ -84,6 +85,7 @@ a { color: var(--red); }
 <li><b>BlackPlum</b>을 두 번 누릅니다. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누릅니다. 개인이 만들어 서명이 없는 프로그램이라 처음 한 번 뜹니다.</li>
 </ol>
 <a class="go" id="zip" hidden>내려받기</a>
+<p class="small edition" hidden></p>
 <p class="small" id="soon">PC판은 준비하고 있습니다. 올라오면 여기에 내려받기 단추가 생깁니다.</p>
 <p class="small" id="later" hidden>새 판이 나오면 게임의 첫 화면에서 바뀐 것만 받습니다. 다시 내려받지 않아도 됩니다.</p>
 </div>
@@ -140,6 +142,11 @@ fetch('../pc/latest.json', { cache: 'no-cache' }).then(answer => answer.ok ? ans
   at('zip').textContent = `내려받기 (${Math.round(pc.size / 1e6)}MB)`;
   at('zip').hidden = at('how').hidden = at('later').hidden = false;
   at('soon').hidden = true;
+  const day = pc.at && new Date(pc.at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  for (const line of document.querySelectorAll('.edition')) {
+    line.textContent = `윈도우 PC판: 지금 ${pc.edition}차${day ? ` · ${day} 업데이트` : ''}`;
+    line.hidden = false;
+  }
 }).catch(() => { });
 </script>
 </body>
