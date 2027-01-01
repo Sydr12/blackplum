@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>검은 매화: 진사댁 막내딸 비공개 테스터 신청</title>
-<meta name="description" content="조선 고을을 누비는 안드로이드 게임 검은 매화의 비공개 테스터를 모십니다.">
+<meta name="description" content="조선 고을을 누비는 안드로이드 게임 검은 매화의 비공개 테스터를 모십니다. 휴대폰과 윈도우 PC에서 할 수 있습니다.">
 <meta property="og:title" content="검은 매화: 진사댁 막내딸, 테스터를 모십니다">
 <meta property="og:image" content="https://sydr12.github.io/blackplum/test/cover.jpg">
 <link rel="icon" href="icon.png">
@@ -17,28 +17,31 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1rem 3rem; }
 h1 { margin: 1.6rem 0 .4rem; font-size: 1.6rem; line-height: 1.35; }
 h2 { margin: 2.4rem 0 .8rem; font-size: 1.2rem; outline: 0; }
 .lead { margin: 0; color: var(--soft); }
-form, .step, .note { background: var(--leaf); border: 1px solid var(--gold); border-radius: .8rem; }
-form { margin-top: 1.4rem; padding: 1.2rem; }
-label { display: block; margin-bottom: .5rem; font-weight: 700; }
-.line { display: flex; flex-wrap: wrap; gap: .6rem; }
-input { flex: 1 1 14rem; min-width: 0; padding: .8rem .9rem; font: inherit; color: inherit; background: #fff; border: 1px solid #b9ab8d; border-radius: .5rem; }
-button, .go { padding: .8rem 1.3rem; font: inherit; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: .5rem; text-decoration: none; text-align: center; cursor: pointer; }
-button:focus-visible, .go:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.step, .way, .note { background: var(--leaf); border: 1px solid var(--gold); border-radius: .8rem; }
+.go { display: inline-block; padding: .8rem 1.3rem; font: inherit; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: .5rem; text-decoration: none; text-align: center; cursor: pointer; }
+.go:focus-visible, .plain:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.plain { padding: 0; font: inherit; font-size: .95rem; color: var(--red); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .small { margin: .7rem 0 0; font-size: .9rem; color: var(--soft); }
-.wrong { color: var(--red); }
 [hidden] { display: none !important; }
-ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
-.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .9rem; margin-top: .8rem; padding: 1.1rem; counter-increment: step; }
-.step::before { content: counter(step); grid-row: span 3; width: 2.4rem; height: 2.4rem; line-height: 2.4rem; border-radius: 50%; text-align: center; font-weight: 700; color: #fff; background: var(--ink); }
-.step.done::before { content: "✓"; background: var(--green); }
-.step b { font-size: 1.1rem; }
+.step { display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .9rem; margin-top: 1.4rem; padding: 1.1rem; }
+.num { grid-row: span 4; width: 2.4rem; height: 2.4rem; line-height: 2.4rem; border-radius: 50%; text-align: center; font-weight: 700; color: #fff; background: var(--ink); }
+.done .num { background: var(--green); }
+#choose { display: flex; align-items: center; gap: .9rem; }
+.step h2 { margin: .15rem 0 .2rem; }
 .step p { margin: 0; }
-.step .go { justify-self: start; margin-top: .6rem; }
-.step.done .go { background: var(--soft); }
+.step .go, .step .plain { justify-self: start; margin-top: .7rem; }
+.done .go { background: var(--soft); }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+.way { display: flex; flex-direction: column; padding: 1.1rem; }
+.way h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.way ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+.way li { margin-bottom: .3rem; }
+.way .go { margin-top: auto; }
+.way .small { margin-top: .7rem; }
 .note { margin-top: 1.2rem; padding: 1rem 1.1rem; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .7rem; }
 .shots img { display: block; width: 100%; height: auto; border-radius: .5rem; }
-@media (max-width: 30rem) { form button, .step .go { width: 100%; } }
+@media (max-width: 30rem) { .step .go { width: 100%; } }
 details { border-top: 1px solid #e2d6bd; padding: .7rem 0; }
 summary { cursor: pointer; font-weight: 700; }
 details p { margin: .4rem 0 0; }
@@ -50,29 +53,42 @@ a { color: var(--red); }
 <img class="cover" src="cover.jpg" alt="눈 내린 마당 앞 마루 끝에 선 한복 차림의 주인공과 검은 매화 제목" width="1024" height="500">
 <main>
 <h1>검은 매화의 첫 테스터를 모십니다</h1>
-<p class="lead">몰락한 양반집 막내딸이 되어 조선의 고을을 누비는 안드로이드 게임입니다. 구글 계정과 안드로이드 휴대폰만 있으면 바로 해 보실 수 있습니다.</p>
+<p class="lead">몰락한 양반집 막내딸이 되어 조선의 고을을 누비는 게임입니다. 구글 계정만 있으면 안드로이드 휴대폰이나 윈도우 PC에서 바로 해 보실 수 있습니다.</p>
 
 <p class="note" id="kakao" hidden>카카오톡 안에서는 구글 로그인이 막힐 수 있습니다. <a id="outside" href="#">기본 브라우저로 열기</a></p>
 
-<form id="ask" novalidate>
-<label for="mail">플레이스토어에서 쓰는 구글 계정 이메일</label>
-<div class="line">
-<input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required aria-describedby="wrong told">
-<button>테스터 신청</button>
-</div>
-<p class="small wrong" id="wrong" role="alert" hidden>이메일 주소를 다시 살펴봐 주세요.</p>
-<p class="small" id="told">이 주소는 다음 단계를 알맞은 구글 계정으로 여는 데만 씁니다. 이 페이지는 주소를 저장하지 않습니다.</p>
-</form>
+<section class="step" id="join">
+<span class="num">1</span>
+<h2>테스터 그룹에 들어가기</h2>
+<p>구글 계정을 고르고 <b>그룹 가입</b>을 누릅니다. 작은 창이 뜨면 그대로 두고 <b>그룹 가입</b>을 한 번 더 누르면 됩니다. 이 페이지로 돌아오면 다음이 나옵니다.</p>
+<a class="go" id="group" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fblackplum-testers%2Fabout">구글 계정으로 가입하기</a>
+<button class="plain" id="already" type="button">이미 가입했어요</button>
+</section>
 
-<section id="steps" hidden>
-<h2 id="hello" tabindex="-1">세 단계만 누르면 됩니다</h2>
-<p class="lead">모두 <b id="who"></b> 계정으로 해 주세요.</p>
+<section id="play" hidden>
+<h2 id="choose" tabindex="-1"><span class="num">2</span>어디에서 하시겠어요?</h2>
+<div class="ways">
+<div class="way" id="phone">
+<h3>안드로이드 휴대폰</h3>
 <ol>
-<li class="step"><b>테스터 그룹에 들어가기</b><p>열린 화면의 위쪽에서 <b>그룹 가입</b>을 누릅니다. 기다릴 것 없이 바로 테스터 명단에 듭니다.</p><a class="go" target="_blank" rel="noopener" data-to="https://groups.google.com/g/GROUP/about">그룹 열기</a></li>
-<li class="step"><b>테스트 참여하기</b><p>열린 화면에서 <b>테스터 되기</b>를 누릅니다.</p><a class="go" target="_blank" rel="noopener" data-to="https://play.google.com/apps/testing/com.sydr.blackplum">참여 화면 열기</a></li>
-<li class="step"><b>휴대폰에 설치하기</b><p>플레이스토어에서 <b>설치</b>를 누릅니다. 크기가 커서 와이파이를 권합니다.</p><a class="go" target="_blank" rel="noopener" data-to="https://play.google.com/store/apps/details?id=com.sydr.blackplum">플레이스토어 열기</a></li>
+<li>아래 단추를 누르고 <b>그룹에 가입한 계정</b>을 고릅니다.</li>
+<li><b>테스터 되기</b>를 누르고, 이어서 나오는 구글 플레이 링크로 설치합니다.</li>
 </ol>
-<p class="note"><b>14일만 함께해 주세요.</b> 게임을 지우거나 테스트에서 나가지 않고 14일 동안 남아 주시면, 이 게임이 정식으로 나오는 데 큰 힘이 됩니다. 새 판은 플레이스토어가 저절로 받아 줍니다.</p>
+<a class="go" target="_blank" rel="noopener" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fplay.google.com%2Fapps%2Ftesting%2Fcom.sydr.blackplum">참여하고 설치하기</a>
+<p class="small">이미 참여했으면 <a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.sydr.blackplum">플레이스토어 바로 열기</a>. 크기가 커서 와이파이를 권합니다.</p>
+</div>
+<div class="way" id="pc">
+<h3>윈도우 PC</h3>
+<ol id="how" hidden>
+<li>받은 압축 파일을 원하는 폴더에 풉니다.</li>
+<li><b>BlackPlum</b>을 두 번 누릅니다. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누릅니다. 개인이 만들어 서명이 없는 프로그램이라 처음 한 번 뜹니다.</li>
+</ol>
+<a class="go" id="zip" hidden>내려받기</a>
+<p class="small" id="soon">PC판은 준비하고 있습니다. 올라오면 여기에 내려받기 단추가 생깁니다.</p>
+<p class="small" id="later" hidden>새 판이 나오면 게임의 첫 화면에서 바뀐 것만 받습니다. 다시 내려받지 않아도 됩니다.</p>
+</div>
+</div>
+<p class="note"><b>14일만 함께해 주세요.</b> 휴대폰의 게임을 지우거나 테스트에서 나가지 않고 14일 동안 남아 주시면, 이 게임이 정식으로 나오는 데 큰 힘이 됩니다. 새 판은 플레이스토어가 저절로 받아 줍니다.</p>
 </section>
 
 <h2>이런 게임입니다</h2>
@@ -86,32 +102,45 @@ a { color: var(--red); }
 <h2>막힐 때</h2>
 <details><summary>"앱을 찾을 수 없음"이라고 나와요</summary><p>방금 참여했다면 몇 시간 걸릴 수 있습니다. 그래도 안 보이면 휴대폰 플레이스토어 오른쪽 위의 계정이 신청한 계정과 같은지 살펴봐 주세요.</p></details>
 <details><summary>어떤 휴대폰에서 되나요?</summary><p>안드로이드 7.1부터, 64비트 휴대폰에서 됩니다. 아이폰에서는 할 수 없고, 지금은 한국 플레이스토어에서만 받을 수 있습니다.</p></details>
+<details><summary>어떤 PC에서 되나요?</summary><p>윈도우 10이나 11(64비트)에서 됩니다. 빈자리는 2GB쯤 있으면 넉넉합니다. 휴대폰과 PC의 진행 상황은 서로 이어지지 않습니다.</p></details>
 <details><summary>돈이 드나요?</summary><p>들지 않습니다. 광고도 없습니다.</p></details>
-<details><summary>잘못된 곳이나 바라는 점을 알리고 싶어요</summary><p>플레이스토어의 이 게임 화면에 있는 "개발자에게 비공개 의견 보내기"에 적거나 <a href="mailto:msm86@naver.com">msm86@naver.com</a>으로 보내 주세요.</p></details>
-<details><summary>그만두고 싶어요</summary><p>2단계의 참여 화면에서 테스트를 나가고, 1단계의 그룹에서 나가면 됩니다. 언제든 할 수 있습니다.</p></details>
+<details><summary>잘못된 곳이나 바라는 점을 알리고 싶어요</summary><p>휴대폰은 플레이스토어의 이 게임 화면에 있는 "개발자에게 비공개 의견 보내기"에 적거나, PC는 <a href="mailto:msm86@naver.com">msm86@naver.com</a>으로 보내 주세요.</p></details>
+<details><summary>그만두고 싶어요</summary><p>휴대폰은 참여 화면에서 테스트를 나가고, PC는 게임 폴더를 지우면 됩니다. 그룹은 1번의 단추로 다시 열어 나갈 수 있습니다. 언제든 할 수 있습니다.</p></details>
 
 <footer>개발자 미시미 · <a href="mailto:msm86@naver.com">msm86@naver.com</a> · <a href="../">개인정보처리방침</a></footer>
 </main>
 <script>
-const GROUP = 'blackplum-testers';
 const at = id => document.getElementById(id);
 if (/KAKAOTALK/i.test(navigator.userAgent)) {
   at('kakao').hidden = false;
   at('outside').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
 }
-at('ask').addEventListener('submit', event => {
-  event.preventDefault();
-  const mail = at('mail').value.trim(), good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
-  at('wrong').hidden = good;
-  if (!good) { at('mail').focus(); return; }
-  at('who').textContent = mail;
-  for (const link of document.querySelectorAll('.go'))
-    link.href = 'https://accounts.google.com/AccountChooser?Email=' + encodeURIComponent(mail) + '&continue=' + encodeURIComponent(link.dataset.to.replace('GROUP', GROUP));
-  at('steps').hidden = false;
-  at('hello').focus();
-  at('steps').scrollIntoView({ behavior: 'smooth' });
-});
-for (const link of document.querySelectorAll('.go')) link.addEventListener('click', () => link.parentElement.classList.add('done'));
+
+// 가입하고 돌아오면 둘째 칸을 편다. 다시 찾아온 사람에게는 처음부터 펴 둔다.
+const keep = { get joined() { try { return localStorage.getItem('joined'); } catch { return null; } }, set joined(value) { try { localStorage.setItem('joined', value); } catch { } } };
+function open(move) {
+  at('join').classList.add('done');
+  at('play').hidden = false;
+  keep.joined = 1;
+  if (!move) return;
+  at('choose').focus({ preventScroll: true });
+  at('play').scrollIntoView({ behavior: 'smooth' });
+}
+let went = false;
+at('group').addEventListener('click', () => went = true);
+document.addEventListener('visibilitychange', () => { if (went && !document.hidden) { went = false; open(true); } });
+at('already').addEventListener('click', () => open(true));
+if (keep.joined) open(false);
+
+// 윈도우에서 열었으면 PC를 앞에 둔다. 내려받는 곳과 크기는 PC판을 올릴 때마다 바뀌는 쪽지에서 읽는다.
+if (/Windows/.test(navigator.userAgent)) at('pc').style.order = -1;
+fetch('../pc/latest.json', { cache: 'no-cache' }).then(answer => answer.ok ? answer.json() : null).then(pc => {
+  if (!pc) return;
+  at('zip').href = pc.zip;
+  at('zip').textContent = `내려받기 (${Math.round(pc.size / 1e6)}MB)`;
+  at('zip').hidden = at('how').hidden = at('later').hidden = false;
+  at('soon').hidden = true;
+}).catch(() => { });
 </script>
 </body>
 </html>
