@@ -1,26 +1,26 @@
 {
- "edition": 59,
- "size": 644430589,
- "zip": "https://github.com/Sydr12/blackplum/releases/download/pc-59/BlackPlum-59.zip",
+ "edition": 60,
+ "size": 644496107,
+ "zip": "https://github.com/Sydr12/blackplum/releases/download/pc-60/BlackPlum-60.zip",
  "steps": [
   {
+   "from": 59,
+   "file": "pc-60/59-60.patch",
+   "size": 16898088,
+   "print": "548b6c7ecf73580847f6f98262961bdeecba39f742f58ce2b62843b689066564"
+  },
+  {
    "from": 58,
-   "file": "pc-59/58-59.patch",
-   "size": 53749888,
-   "print": "3db55f23552a79e151ce391669564f04693eed501b99275bbfd281c6718a1905"
+   "file": "pc-60/58-60.patch",
+   "size": 54240019,
+   "print": "a0692459cf9ba31baca3713f334b2640f8c72c4a360a81d0dd7bfeb00fae665e"
   },
   {
    "from": 57,
-   "file": "pc-59/57-59.patch",
-   "size": 106005704,
-   "print": "95667f928bbcef80fc222c77350693e82d681cf616fe73133124e5082b12e16e"
-  },
-  {
-   "from": 56,
-   "file": "pc-59/56-59.patch",
-   "size": 115730578,
-   "print": "aa4c2995aa8a925f089f5c1f88aa83f6cca73d2002116f59da7d680648e8e864"
+   "file": "pc-60/57-60.patch",
+   "size": 106252391,
+   "print": "8d816735355e83fbca90070a1a8547695274251445aac63b25fd762ad83996df"
   }
  ],
- "at": "2027-01-02T07:51:17+09:00"
+ "at": "2027-01-02T09:22:57+09:00"
 }
